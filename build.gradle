@@ -41,7 +41,7 @@ static String versionOf(String dependencySpec) {
 
 ext {
     deps = [
-            gocdPluginApi: 'cd.go.plugin:go-plugin-api:26.1.0',
+            gocdPluginApi: 'cd.go.plugin:go-plugin-api:26.2.0',
     ]
 
     versions = project.ext.deps.collectEntries { lib, libGav -> [lib, versionOf(libGav)] }
@@ -49,7 +49,7 @@ ext {
 
 dependencies {
     compileOnly project.deps.gocdPluginApi
-    implementation 'cd.go.plugin.base:gocd-plugin-base:2.0.2'
+    implementation 'cd.go.plugin.base:gocd-plugin-base:2.0.3'
 
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter-api'
@@ -57,7 +57,7 @@ dependencies {
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.assertj:assertj-core:3.27.7'
-    testImplementation 'org.mockito:mockito-core:5.24.0'
+    testImplementation 'org.mockito:mockito-core:5.25.0'
     testImplementation project.deps.gocdPluginApi
 }
 
